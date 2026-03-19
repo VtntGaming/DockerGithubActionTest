@@ -1,0 +1,121 @@
+:root {
+  --bg-1: #f6fbff;
+  --bg-2: #e7f3ff;
+  --bg-3: #d7e8ff;
+  --card-bg: rgba(255, 255, 255, 0.9);
+  --text-main: #0f172a;
+  --text-sub: #475569;
+  --accent: #0ea5e9;
+  --border: rgba(14, 165, 233, 0.25);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: "Be Vietnam Pro", sans-serif;
+  color: var(--text-main);
+  background:
+    radial-gradient(circle at 15% 20%, #ffffff 0%, transparent 35%),
+    radial-gradient(circle at 85% 80%, #bfdbfe 0%, transparent 30%),
+    linear-gradient(145deg, var(--bg-1), var(--bg-2) 45%, var(--bg-3));
+}
+
+.page {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+}
+
+.profile-card {
+  width: min(720px, 100%);
+  background: var(--card-bg);
+  backdrop-filter: blur(8px);
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  box-shadow: 0 24px 48px rgba(15, 23, 42, 0.12);
+  padding: 28px;
+  animation: slide-in 700ms ease-out both;
+}
+
+.badge {
+  display: inline-block;
+  margin: 0;
+  padding: 6px 12px;
+  font-weight: 700;
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+  color: #0369a1;
+  background: #e0f2fe;
+  border-radius: 999px;
+}
+
+h1 {
+  margin: 14px 0 8px;
+  font-size: clamp(1.8rem, 4vw, 2.4rem);
+  line-height: 1.2;
+}
+
+.subtitle {
+  margin: 0 0 22px;
+  color: var(--text-sub);
+  font-weight: 500;
+}
+
+.info-list {
+  display: grid;
+  gap: 12px;
+}
+
+.info-item {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  transition: transform 180ms ease, box-shadow 180ms ease;
+}
+
+.info-item:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(14, 165, 233, 0.15);
+}
+
+.label {
+  min-width: 180px;
+  font-weight: 700;
+  color: #0c4a6e;
+}
+
+.value {
+  font-weight: 500;
+  color: #0f172a;
+}
+
+@keyframes slide-in {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 600px) {
+  .profile-card {
+    padding: 20px;
+    border-radius: 18px;
+  }
+
+  .label {
+    min-width: 100%;
+  }
+}
