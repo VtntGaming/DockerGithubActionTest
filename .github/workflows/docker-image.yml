@@ -16,8 +16,8 @@ jobs:
     - name: Require checkout
       uses: actions/checkout@v6.0.2
       
-    - name: Login to docker
-      run: docker login -u vtnt
+    # - name: Login to docker
+    #   run: docker login -u vtnt
       
     - name: Build the Docker image
       run: docker build . --file Dockerfile --tag vtnt-docker-test:$(date +%s)
